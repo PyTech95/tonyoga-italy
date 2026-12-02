@@ -3,31 +3,64 @@
 Landing page for Tony Sanchez at the 17th IYSF World Championship of Yogasana Sports,
 Marina di Camerota, Italy, 4 to 6 December 2026.
 
-It is made to be served at **https://tonyoga.com/italy**.
+It is a React project, made to be served at **https://tonyoga.com/italy**.
 
 ## What is here
 
 | Path | What it is |
 | --- | --- |
-| `italy/index.html` | The page. One file, with its styles and script inside. |
-| `italy/img/` | 8 photos, and `share.jpg` (the picture shown when the link is shared). |
+| `frontend/` | The React project (Vite, React 19). |
+| `frontend/index.html` | Page title, share tags and fonts. |
+| `frontend/src/App.jsx` | The page, section by section. |
+| `frontend/src/components/` | One file per section. `EnquiryForm.jsx` is the contact form. |
+| `frontend/src/content.js` | Links, the facts about Tony, the gallery list and the three offers. |
+| `frontend/src/index.css` | All styles. |
+| `frontend/src/assets/` | The 8 photos. |
+| `frontend/public/` | `favicon.ico` and `img/share.jpg` (the picture shown when the link is shared). |
 
-The page uses the paths `/italy/img/...`, so the folder has to be served at `/italy`.
-It does not work from another folder name without changing those paths.
+## Build
 
-## Put it live
+Needs Node 18 or newer.
 
-1. Copy the whole `italy` folder into the website root on the server. This is the folder
-   nginx serves, where the site's own `index.html` is (`/var/www/tony/build` in
-   `VPS_DEPLOYMENT.md` of the main repository).
-2. Open https://tonyoga.com/italy. No build and no restart are needed. It works with and
-   without the last slash.
+```bash
+git clone https://github.com/PyTech95/tonyoga-italy.git
+cd tonyoga-italy/frontend
+npm ci
+npm run build
+```
 
-A full deploy of the main site rebuilds the website root, so a folder that was only copied
-there is lost at the next deploy. To keep the page, the same files are in the main
-repository as `frontend/public/italy/`
-([PyTech95/TonyYoga_ios pull request 11](https://github.com/PyTech95/TonyYoga_ios/pull/11)).
-Merge that, or copy the folder again after each deploy.
+The finished page is in `frontend/build/`.
+
+To work on it locally, run `npm run dev` and open http://localhost:5173/italy/.
+The contact form cannot send from a local copy, because the enquiry service is only on tonyoga.com.
+
+## Put it live at tonyoga.com/italy
+
+Every file path in the build starts with `/italy/` (`base` in `frontend/vite.config.js`), so the
+build has to be served at `/italy`. Copy it into the website root as a folder named `italy`:
+
+```bash
+WEB_ROOT=/var/www/tony/build      # the folder nginx serves for tonyoga.com: check it on the server
+rm -rf "$WEB_ROOT/italy"
+cp -r build "$WEB_ROOT/italy"
+```
+
+Then open https://tonyoga.com/italy. No restart is needed. With the site's nginx rule
+`try_files $uri $uri/index.html /index.html` it opens with and without the last slash.
+
+To update the page later: `git pull`, `npm ci`, `npm run build`, then the three lines above again.
+
+### Deploys of the main site
+
+The main site's deploy script (`deploy/server-deploy.sh` in `PyTech95/TonyYoga_ios`) keeps
+folders that exist only on the server, so `italy` stays in place after a deploy done with it.
+
+Two things remove or replace it:
+
+- Running `yarn build` by hand straight into the website root. Copy the folder again afterwards.
+- Merging pull request 11 of `PyTech95/TonyYoga_ios`. It adds an older plain-HTML copy of this
+  page to the main site, and every deploy would then put that copy at `/italy` in place of this
+  build. Host from one place only.
 
 ## Contact form
 
@@ -39,7 +72,7 @@ Merge that, or copy the folder again after each deploy.
   and sends the visitor a short confirmation.
 - The form only sends on tonyoga.com. On any other address it shows "Preview only".
 
-## Check after uploading
+## Check after going live
 
 1. In Admin > Settings > Email, the email switch must be on. Press "Send test".
 2. Open https://tonyoga.com/italy, fill in the form with your own email and send it.
