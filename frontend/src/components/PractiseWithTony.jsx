@@ -17,7 +17,7 @@ export default function PractiseWithTony() {
             </div>
           ))}
         </div>
-        <div className="app">
+        <div className="app" id="app">
           <div>
             <h3>Get the TonYoga app</h3>
             <p>Videos, live classes and your practice in one place. On iPhone, search for TonYoga in the App Store.</p>

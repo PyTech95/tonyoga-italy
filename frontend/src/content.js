@@ -15,6 +15,8 @@ export const links = {
   privacy: 'https://tonyoga.com/privacy',
   googlePlay: 'https://play.google.com/store/apps/details?id=com.tonyoga.app',
   federation: 'https://www.iysf.org',
+  // Same address as the main site's own setting (Admin > Settings > social links).
+  instagram: 'https://www.instagram.com/tonyoga_school/',
 }
 
 export const contactEmail = 'tony@tonysanchezyoga.com'

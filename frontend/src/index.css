@@ -54,9 +54,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .hero{background:var(--green);color:var(--ivory);display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)}
 .hero-copy{display:flex;flex-direction:column;gap:24px;justify-content:center;padding:clamp(40px,5.5vw,76px) clamp(24px,4vw,56px) clamp(52px,7vw,96px) max(24px,calc(50vw - 536px))}
 .hero-copy .eyebrow{color:var(--gold)}
-.hero h1{font-size:clamp(38px,4.9vw,64px);line-height:1.04;letter-spacing:-.015em;color:var(--ivory)}
+/* The headline is four fixed lines. The sizes keep its longest line, "World Championship", on one line. */
+.hero h1{font-size:clamp(38px,4.9vw,56px);line-height:1.04;letter-spacing:-.015em;color:var(--ivory)}
+.hero h1 span,.hero h1 em{display:block}
 .hero h1 em{font-style:italic;font-weight:400;color:var(--gold)}
 .hero .lede{font-size:19px;color:var(--on-green);max-width:33em}
+.hero .lede a{color:var(--gold);text-underline-offset:3px}
+.hero .lede a:hover{color:#E3C98E}
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
 .hero-photo{position:relative;min-height:540px;margin:0;overflow:hidden;background:#D5D6D3;clip-path:polygon(11% 0,100% 0,100% 100%,0 100%)}
 .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:settle 1.8s cubic-bezier(.2,.7,.2,1) both}
@@ -178,6 +182,7 @@ footer p{max-width:62em}
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr)}
   .hero-copy{padding:44px 24px 48px}
+  .hero h1{font-size:min(38px,calc((100vw - 48px) / 9.3))}
   .hero-photo{min-height:0;aspect-ratio:5/4;clip-path:none}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cards{grid-template-columns:minmax(0,1fr)}
